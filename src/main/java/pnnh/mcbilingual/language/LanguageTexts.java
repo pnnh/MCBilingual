@@ -23,8 +23,9 @@ import pnnh.mcbilingual.tooltip.SecondaryNameLine;
 import pnnh.mcbilingual.tooltip.SecondaryNamePolicy;
 
 /**
- * Holds zh_cn and en_us loaded from whatever resource packs are already active.
- * Reading these tables does not change the game's selected language.
+ * Holds pure zh_cn / en_us tables for bilingual secondary lines, plus a separate
+ * Simplified Chinese table with zh_tw then en_us fallback for hotkey injection.
+ * Reading these tables does not change the game's selected language by itself.
  */
 public final class LanguageTexts extends SimplePreparableReloadListener<LanguageTexts.Loaded> {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -34,6 +35,7 @@ public final class LanguageTexts extends SimplePreparableReloadListener<Language
     private volatile boolean ready;
     private volatile ClientLanguage chinese;
     private volatile ClientLanguage english;
+    private volatile ClientLanguage chineseForInject;
 
     private LanguageTexts() {
     }
@@ -51,14 +53,33 @@ public final class LanguageTexts extends SimplePreparableReloadListener<Language
     }
 
     /**
-     * The table loaded for {@code zh_cn} or {@code en_us}. Null before the tables
-     * are ready, for any other code, or when that language failed to load.
+     * Pure table for {@code zh_cn} or {@code en_us} (no cross-language fallback).
+     * Used by secondary lines, search, and {@link #hasUsableText}. Null before ready,
+     * for any other code, or when that language failed to load.
      */
     public ClientLanguage clientLanguage(String languageCode) {
         if (!ready) {
             return null;
         }
         return table(languageCode);
+    }
+
+    /**
+     * Table to install as the live game language on hotkey switch.
+     * {@code zh_cn} uses Simplified with Traditional then English fallback;
+     * {@code en_us} uses the pure English table.
+     */
+    public ClientLanguage clientLanguageForInject(String languageCode) {
+        if (!ready) {
+            return null;
+        }
+        if (LanguageCodes.isChinese(languageCode)) {
+            return chineseForInject != null ? chineseForInject : chinese;
+        }
+        if (LanguageCodes.isEnglish(languageCode)) {
+            return english;
+        }
+        return null;
     }
 
     public boolean hasUsableText(String languageCode) {
@@ -178,18 +199,21 @@ public final class LanguageTexts extends SimplePreparableReloadListener<Language
     protected Loaded prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
         return new Loaded(
                 load(resourceManager, LanguageCodes.ZH_CN),
-                load(resourceManager, LanguageCodes.EN_US));
+                load(resourceManager, LanguageCodes.EN_US),
+                loadMerged(resourceManager, LanguageCodes.CHINESE_INJECT_LOAD_ORDER));
     }
 
     @Override
     protected void apply(Loaded loaded, ResourceManager resourceManager, ProfilerFiller profiler) {
         chinese = loaded.chinese();
         english = loaded.english();
+        chineseForInject = loaded.chineseForInject();
         ready = true;
         LOGGER.info(
-                "Language tables ready: zh_cn apple='{}', en_us apple='{}'",
+                "Language tables ready: zh_cn apple='{}', en_us apple='{}', zh_inject entries={}",
                 translation(LanguageCodes.ZH_CN, APPLE_KEY).orElse("-"),
-                translation(LanguageCodes.EN_US, APPLE_KEY).orElse("-"));
+                translation(LanguageCodes.EN_US, APPLE_KEY).orElse("-"),
+                chineseForInject == null ? 0 : chineseForInject.getLanguageData().size());
         try {
             ItemSearchIndex.rebuild();
             FluidSearchIndex.rebuild();
@@ -209,14 +233,18 @@ public final class LanguageTexts extends SimplePreparableReloadListener<Language
     }
 
     private static ClientLanguage load(ResourceManager resourceManager, String code) {
+        return loadMerged(resourceManager, List.of(code));
+    }
+
+    private static ClientLanguage loadMerged(ResourceManager resourceManager, List<String> codes) {
         try {
-            return ClientLanguage.loadFrom(resourceManager, List.of(code), false);
+            return ClientLanguage.loadFrom(resourceManager, codes, false);
         } catch (RuntimeException exception) {
-            LOGGER.error("Could not load language {}", code, exception);
+            LOGGER.error("Could not load language stack {}", codes, exception);
             return null;
         }
     }
 
-    public record Loaded(ClientLanguage chinese, ClientLanguage english) {
+    public record Loaded(ClientLanguage chinese, ClientLanguage english, ClientLanguage chineseForInject) {
     }
 }
