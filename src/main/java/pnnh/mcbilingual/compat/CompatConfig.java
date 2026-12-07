@@ -3,6 +3,7 @@ package pnnh.mcbilingual.compat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
@@ -20,6 +21,7 @@ public final class CompatConfig {
     private static final ModConfigSpec SPEC;
     private static final ModConfigSpec.ConfigValue<List<? extends String>> MODES;
     private static volatile Map<String, CompatMode> snapshot = Map.of();
+    private static final List<Runnable> APPLIED_LISTENERS = new CopyOnWriteArrayList<>();
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -47,6 +49,11 @@ public final class CompatConfig {
 
     public static void onReloading(ModConfigEvent.Reloading event) {
         apply(event.getConfig());
+    }
+
+    /** Runs after every successful load or reload has replaced the snapshot. */
+    public static void addAppliedListener(Runnable listener) {
+        APPLIED_LISTENERS.add(listener);
     }
 
     public static CompatMode mode(String modId) {
@@ -84,6 +91,14 @@ public final class CompatConfig {
             }
         } catch (Exception | LinkageError exception) {
             LoadReport.compatReloadFailed(exception);
+            return;
+        }
+        for (Runnable listener : APPLIED_LISTENERS) {
+            try {
+                listener.run();
+            } catch (Exception | LinkageError exception) {
+                LoadReport.compatReloadFailed(exception);
+            }
         }
     }
 }

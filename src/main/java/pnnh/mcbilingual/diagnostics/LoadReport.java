@@ -80,6 +80,12 @@ public final class LoadReport {
                 error);
     }
 
+    public static void integrationSkipped(String modId, String reason) {
+        LOGGER.info(
+                "MCBilingual 未启用 {} 的专用兼容：{}。 MCBilingual did not enable dedicated compatibility for {}: {}.",
+                modId, reason, modId, reason);
+    }
+
     public static void jeiAbsent() {
         LOGGER.info("JEI is not installed. MCBilingual will not change JEI search.");
     }

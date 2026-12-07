@@ -13,6 +13,7 @@ import pnnh.mcbilingual.compat.CompatConfig;
 import pnnh.mcbilingual.compat.RivalMods;
 import pnnh.mcbilingual.diagnostics.LoadReport;
 import pnnh.mcbilingual.freeze.FreezeKeyHandler;
+import pnnh.mcbilingual.integration.mcfloatingbackpack.BackpackSearchEntry;
 import pnnh.mcbilingual.language.LanguageTexts;
 import pnnh.mcbilingual.switchlang.SwitchKeyHandler;
 
@@ -37,6 +38,7 @@ public class MCBilingual {
             modEventBus.addListener(LanguageTexts::onRegisterReloadListeners);
             modEventBus.addListener(SwitchKeyHandler::registerKeys);
             modEventBus.addListener(FreezeKeyHandler::registerKeys);
+            modEventBus.addListener(BackpackSearchEntry::onClientSetup);
             LoadReport.modInitialized();
         } catch (Exception | LinkageError exception) {
             LoadReport.modInitFailed(exception);
