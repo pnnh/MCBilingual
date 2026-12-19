@@ -54,7 +54,8 @@ public final class LanguageSwitch {
             LOGGER.info("Not switching language from {} to {}: target text is unavailable", current, next);
             return false;
         }
-        ClientLanguage language = LanguageTexts.get().clientLanguage(next);
+        // Inject table may include zh_tw/en_us fallback for zh_cn; availability still uses pure tables.
+        ClientLanguage language = LanguageTexts.get().clientLanguageForInject(next);
         if (language == null) {
             return false;
         }

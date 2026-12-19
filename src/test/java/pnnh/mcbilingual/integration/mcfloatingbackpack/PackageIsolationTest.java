@@ -12,14 +12,14 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 class PackageIsolationTest {
-    private static final Path MAIN = Path.of("src/main/java");
     private static final String FORBIDDEN = "pnnh.mcfloatingbackpack";
     private static final String ONLY_USER = "BackpackSearchCompat.java";
 
     @Test
     void onlyBackpackSearchCompatMentionsTheBackpackPackage() throws IOException {
+        Path main = mainSources();
         List<Path> files;
-        try (Stream<Path> walk = Files.walk(MAIN)) {
+        try (Stream<Path> walk = Files.walk(main)) {
             files = walk.filter(path -> path.toString().endsWith(".java")).toList();
         }
         assertFalse(files.isEmpty());
@@ -31,5 +31,20 @@ class PackageIsolationTest {
                 assertFalse(mentions, file + " must not reference " + FORBIDDEN);
             }
         }
+    }
+
+    /**
+     * MDG unit tests do not use the project directory as the working directory.
+     */
+    private static Path mainSources() {
+        Path dir = Path.of("").toAbsolutePath();
+        while (dir != null) {
+            Path candidate = dir.resolve("src/main/java");
+            if (Files.isDirectory(candidate)) {
+                return candidate;
+            }
+            dir = dir.getParent();
+        }
+        throw new IllegalStateException("src/main/java was not found from " + Path.of("").toAbsolutePath());
     }
 }

@@ -36,4 +36,14 @@ public class JeiListElementInfoLegacyMixin {
     private void mcbilingual$appendSearchTerms(CallbackInfo callback) {
         names = JeiSearchAppender.append(element, names);
     }
+
+    // Later JEI rebuilds names when ingredient aliases refresh. Older JEI has no such method.
+    @Inject(
+            method = "refreshIngredientAliases(Lmezz/jei/api/runtime/IIngredientManager;Lmezz/jei/common/config/IIngredientFilterConfig;)V",
+            at = @At("RETURN"),
+            remap = false,
+            require = 0)
+    private void mcbilingual$reappendSearchTerms(CallbackInfo callback) {
+        names = JeiSearchAppender.append(element, names);
+    }
 }

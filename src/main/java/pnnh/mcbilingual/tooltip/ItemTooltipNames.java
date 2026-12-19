@@ -47,8 +47,8 @@ public final class ItemTooltipNames {
         if (tooltip.isEmpty()) {
             return;
         }
-        List<SecondaryNameLine> lines = LanguageTexts.get()
-                .secondaryLines(tooltip.getFirst().getString(), stack.getItem().getDescriptionId());
+        Component title = tooltip.getFirst();
+        List<SecondaryNameLine> lines = LanguageTexts.get().secondaryLines(title, ItemNameKeys.candidates(title, stack));
         replaceLines(tooltip, lines);
     }
 
@@ -65,9 +65,12 @@ public final class ItemTooltipNames {
         if (elements.isEmpty()) {
             return;
         }
-        String title = plainText(elements.getFirst().left().orElse(null));
-        List<SecondaryNameLine> lines = LanguageTexts.get()
-                .secondaryLines(title, stack.getItem().getDescriptionId());
+        FormattedText titleText = elements.getFirst().left().orElse(null);
+        String title = plainText(titleText);
+        Component titleComponent = titleText instanceof Component component ? component : null;
+        List<SecondaryNameLine> lines = titleComponent != null
+                ? LanguageTexts.get().secondaryLines(titleComponent, ItemNameKeys.candidates(titleComponent, stack))
+                : LanguageTexts.get().secondaryLines(title, ItemNameKeys.candidates(null, stack));
         if (lines.isEmpty()) {
             return;
         }

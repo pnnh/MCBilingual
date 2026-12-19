@@ -1,18 +1,11 @@
 <!--
 Sync Impact Report
-- Version change: 2.0.0 → 2.1.0
-- Modified principles:
-  - I–V unchanged in substance
-  - Additional Constraints: required dependencies narrowed to Minecraft and NeoForge;
-    third-party init failure must skip that integration and log
-- Added sections:
-  - VI. Vanilla First, Third-Party Optional
-- Removed sections: none
+- Version change: 2.1.0 → 2.1.1
+- Modified:
+  - Additional Constraints: optional integrations list includes JourneyMap and
+    MCFloatingBackpack when specified; pinyin must not replace waypoint display names
 - Follow-up TODOs:
-  - Per-mod client config (Full / Generic / Off) is specified in
-    specs/008-compat-mode-config, not in this amendment.
-  - Feature spec 007 for freeze word/sentence + Ollama (not written in the 2.0.0 amendment)
-  - Align specs/006 FR-007/FR-008 with principle II when 007 is specified
+  - Feature 012: hotkey language fallback
 -->
 
 # MCBilingual Constitution
@@ -26,8 +19,10 @@ in a second language.
 
 Core display still prefers game and mod language packs already on the client.
 The mod MAY add learner aids that go beyond pack lookup: a bundled general
-dictionary, freeze-mode word and sentence lookup, and optional local machine
-translation for text that has no pack counterpart (including player UGC).
+dictionary, freeze-mode word and sentence lookup, optional local machine
+translation for text that has no pack counterpart (including player UGC), and
+— when a feature specification says so — an optional local **vision-model**
+fallback for UI that never exposes draw-path strings.
 
 ## Core Principles
 
@@ -62,20 +57,31 @@ Translation packs remain external data sources, not a vendored code base.
 - Optional **local** machine translation (Ollama on the player machine) for
   text with no pack counterpart, including player chat, renamed items, and
   handwritten book pages, under rules set by the feature specification.
+- Optional **local vision-model** fallback (Ollama VL on the player machine)
+  when the client draw path yields no usable primary-language string. The mod
+  MAY crop and send a freeze-frame region; the model MAY read and translate
+  that region. Vision fallback MUST stay sentence- or short-paragraph-scoped
+  as defined by the feature specification, MUST NOT require a native OCR
+  engine inside the published jar, and MUST remain disableable with other
+  extended-translation settings.
 
 Missing pack text MUST degrade to the available language, a dictionary or
-model result, or an explicit player-visible failure such as “无法翻译”. It
-MUST NOT crash the client. Item and tooltip secondary lines MUST NOT surface
-a raw translation key as the second language.
+model result, an explicit in-progress status, or an explicit player-visible
+failure such as “无法翻译”. It MUST NOT crash the client. Item and tooltip
+secondary lines MUST NOT surface a raw translation key as the second language.
 
-Optical character recognition (OCR) MUST NOT be used unless a later feature
-specification explicitly adds it. If no primary-language string can be taken
-from the client draw path, the UI MUST report that translation is unavailable
-instead of guessing from pixels.
+When extended lookup is in progress or fails, the freeze UI MUST tell the
+player **which pipeline** is running or failed (for example text recognition
+versus image recognition versus unavailable), so wait-time expectations match
+the path. Exact strings are set by the feature specification.
+
+A feature specification that enables vision fallback supersedes the older rule
+that forbade guessing from pixels. Until that feature exists, draw-path misses
+MUST NOT call a vision model.
 
 Rationale: pack text stays maintainable outside the mod; learner dictionary
-and optional local MT support immersion without turning the mod into a
-redistributed Chinese language pack.
+and optional local MT/VL support immersion without shipping language packs or
+OS-specific OCR binaries in the CurseForge/Modrinth jar.
 
 ### III. Own the Behavior
 
@@ -98,13 +104,14 @@ MUST NOT be copied in as a port.
 Until a later feature specification explicitly expands the set, the mod MUST
 support only Simplified Chinese (`zh_cn`) and English (`en_us`) for primary
 display, pack counterparts, learner dictionary direction, and extended
-translation.
+translation (including vision fallback output).
 
 A feature MUST stay inside its specification. Wider bilingual surfaces, font
 scaling, display-mode cycling, and extra mod integrations remain out of
 scope until a spec adds them. Freeze-mode word lookup, sentence or unit
-lookup, bundled dictionary, client config, and optional Ollama are in scope
-only when specified (see `docs/plan/Ollama集成.md` until that feature lands).
+lookup, bundled dictionary, client config, optional Ollama text models, and
+optional Ollama vision fallback are in scope only when specified (see
+`docs/plan/Ollama集成.md` and `specs/007-*` / `specs/008-*`).
 
 ### V. Verify in a Client Session
 
@@ -115,8 +122,9 @@ a substitute for the daily client check.
 
 Pure text transforms, such as pinyin or dictionary lookup over fixtures, MUST
 have an automated test that does not start the game. Player-visible claims
-MUST NOT be marked done from a compile alone. Optional Ollama paths MUST be
-checked at least once with the service present and once with it absent.
+MUST NOT be marked done from a compile alone. Optional Ollama text and vision
+paths MUST each be checked at least once with the service present and once
+with it absent when that feature is implemented.
 
 ### VI. Vanilla First, Third-Party Optional
 
@@ -159,12 +167,17 @@ not so the mod needs them to run.
   MUST still reach a world when they are absent. An integration that fails
   during its own initialization MUST be skipped and logged, and MUST NOT fail
   mod construction.
-- Pinyin is search text only. It MUST NOT appear in tooltips or Jade.
+- Optional integrations (JEI, Jade, AE2, Integrated Terminals, JourneyMap,
+  MCFloatingBackpack, and others named by a feature specification) MUST load as
+  optional.
+- Pinyin is search text only. It MUST NOT appear in tooltips, Jade, or as a
+  replacement for JourneyMap waypoint display names when that search feature
+  exists.
 - Switching the displayed primary language MUST NOT run a full resource-pack
   reload.
 - Client-tunable behavior (including enabling or disabling optional Ollama
-  extended translation) MUST use a NeoForge client config when that feature
-  is implemented.
+  extended translation and vision fallback) MUST use a NeoForge client config
+  when that feature is implemented.
 - GPL and AGPL libraries and data MAY be used when a feature plan records the
   license and ships required notices. The published mod MAY adopt GPL or AGPL
   to stay compatible. Permissive licenses remain acceptable where they fit.
@@ -175,8 +188,13 @@ not so the mod needs them to run.
   such as commercial COCA frequency dumps MUST NOT be redistributed in the
   mod jar.
 - Optional Ollama, when specified, MUST call a local endpoint only, use fixed
-  default model ids chosen in that specification, and MUST remain disableable
-  in client config. It MUST NOT be a hard load-time dependency of the mod.
+  default model ids chosen in that specification (separate ids for text word,
+  text sentence, and vision when applicable), and MUST remain disableable in
+  client config. It MUST NOT be a hard load-time dependency of the mod.
+- The published mod jar MUST NOT bundle a native OCR engine or OS-specific OCR
+  runtime. Pixel reading, when specified, MUST go through the player's local
+  Ollama vision model (or an equally local, player-installed tool named in the
+  feature plan).
 
 ## Development Workflow
 
@@ -209,4 +227,4 @@ The ratification date stays 2026-10-22. The amended date changes on every
 edit. Specs and plans are reviewed against the current version before
 implementation starts.
 
-**Version**: 2.1.0 | **Ratified**: 2026-10-22 | **Last Amended**: 2026-11-06
+**Version**: 2.1.1 | **Ratified**: 2026-10-22 | **Last Amended**: 2026-12-19

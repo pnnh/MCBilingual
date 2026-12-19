@@ -103,6 +103,11 @@ neoForge {
             sourceSet(sourceSets.main)
         }
     }
+
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
 }
 
 // localRuntime is present at dev-run time and is not published as a dependency.
@@ -157,6 +162,10 @@ dependencies {
     localRuntime "curse.maven:domum-ornamentum-527361:${domum_ornamentum_file}"
     localRuntime "curse.maven:multi-piston-303278:${multipiston_file}"
     localRuntime "curse.maven:towntalk-900364:${towntalk_file}"
+
+    // JourneyMap is optional. compileOnly is only for the waypoint filter mixin.
+    compileOnly "maven.modrinth:journeymap:${journeymap_version}"
+    localRuntime "maven.modrinth:journeymap:${journeymap_version}"
 
     // Integrated Terminals is optional. compileOnly is only for the client mixin.
     // The other four are dev runtime only and are not published.

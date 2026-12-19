@@ -19,7 +19,7 @@ final class JadeSecondaryNames {
     private JadeSecondaryNames() {
     }
 
-    static void add(ITooltip tooltip, ResourceLocation tag, String title, String key) {
+    static void add(ITooltip tooltip, ResourceLocation tag, Component title, List<String> keys) {
         if (!CompatGate.dedicatedEnabled("jade")) {
             return;
         }
@@ -27,20 +27,16 @@ final class JadeSecondaryNames {
             if (!tooltip.get(tag).isEmpty()) {
                 return;
             }
-            List<SecondaryNameLine> lines = LanguageTexts.get().secondaryLines(title, key);
+            List<SecondaryNameLine> lines = LanguageTexts.get().secondaryLines(title, keys);
             if (lines.isEmpty()) {
                 return;
             }
             int insertAt = tooltip.isEmpty() ? 0 : 1;
             for (int i = lines.size() - 1; i >= 0; i--) {
-                tooltip.add(insertAt, line(lines.get(i)), tag);
+                tooltip.add(insertAt, ItemTooltipNames.grayLine(lines.get(i).text()), tag);
             }
         } catch (Exception | LinkageError exception) {
             IntegrationGuard.fail("jade", exception);
         }
-    }
-
-    private static Component line(SecondaryNameLine name) {
-        return ItemTooltipNames.grayLine(name.text());
     }
 }

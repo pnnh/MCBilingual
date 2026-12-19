@@ -127,6 +127,9 @@ public final class UiOwner {
         if (className.startsWith("org.cyclops.integratedterminals.")) {
             return "integratedterminals";
         }
+        if (className.startsWith("journeymap.")) {
+            return "journeymap";
+        }
         return null;
     }
 
