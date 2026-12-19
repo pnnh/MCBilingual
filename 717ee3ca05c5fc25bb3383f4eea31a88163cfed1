@@ -1,0 +1,126 @@
+specs/009-floating-backpack-search/tasks.md
+  s_4aef47c157ad0c::t_32f10be2c93d76 97
+  s_4aef47c157ad0c::t_f0360bd61810e3 29
+  s_4aef47c157ad0c::t_07145ff3ce46f1 101
+  s_4aef47c157ad0c::t_48a94c12cefb46 112
+  s_4aef47c157ad0c::t_0c261a5e687b84 56
+  s_4aef47c157ad0c::t_e53b3170577dfe 116
+  s_4aef47c157ad0c::t_cc0ff6bc32529f 30
+  s_4aef47c157ad0c::t_602a834b094707 41
+  s_4aef47c157ad0c::t_cc9e6622f26915 115
+  s_4aef47c157ad0c::t_c55d96dea44143 77
+  s_4aef47c157ad0c::t_d5e7ce96274504 78
+  s_4aef47c157ad0c::t_ee4effc8a094f9 62
+  s_4aef47c157ad0c::t_e096eabbb2a0e4 61
+  s_4aef47c157ad0c::t_9b459d4260b090 28
+  s_4aef47c157ad0c::t_418fb673cf2ae5 82
+  s_4aef47c157ad0c::t_64dadbceb98a00 1-27,31-39,43-55,57-59,63-76,79-81,83-96,98-100,102-111,117-197
+  s_4aef47c157ad0c::t_9476d3509a2a61 114
+  s_4aef47c157ad0c::t_ddd47d729ebae9 113
+  s_4aef47c157ad0c::t_0162809bf3be71 40
+  s_4aef47c157ad0c::t_9c2122fc70da61 42
+  s_4aef47c157ad0c::t_c8853f58a8c19a 60
+src/main/java/pnnh/mcbilingual/integration/mcfloatingbackpack/BackpackSearchCompat.java
+  s_4aef47c157ad0c::t_a1bee22556d224 1-75
+specs/009-floating-backpack-search/research.md
+  s_663781647e103d::t_2b6a67a2810122 1-105
+src/main/templates/META-INF/neoforge.mods.toml
+  s_4aef47c157ad0c::t_c80d01c07e03ec 18
+src/main/java/pnnh/mcbilingual/diagnostics/LoadReport.java
+  s_4aef47c157ad0c::t_334b8262bc6483 83-87
+  s_4aef47c157ad0c::t_e1ca811744d752 82
+src/main/java/pnnh/mcbilingual/MCBilingual.java
+  s_4aef47c157ad0c::t_06045df0e7b932 16
+  s_4aef47c157ad0c::t_4a492be264e755 41
+docs/plan/mcbilingual-spec-draft.md
+  s_9aefe4a2760245::t_b93f9f4d610d38 4-124,130-148
+  s_9aefe4a2760245::t_f6a7e9c008c7d5 125
+  s_9aefe4a2760245::t_88ca10bdab7d84 1-3
+  s_9aefe4a2760245::t_36bd7ea5ecd9f1 126-129
+gradle.properties
+  s_4aef47c157ad0c::t_cf4ab52c0ffbc1 42-44
+build.gradle
+  s_4aef47c157ad0c::t_777940a87defca 23-35,122-124
+  s_4aef47c157ad0c::t_f307102b1fd8f2 125
+specs/009-floating-backpack-search/contracts/backpack-search-provider.md
+  s_663781647e103d::t_ea60502723969c 1-67
+specs/009-floating-backpack-search/spec.md
+  s_663781647e103d::t_529b1bf91a65d3 1-129
+specs/009-floating-backpack-search/checklists/requirements.md
+  s_663781647e103d::t_cbdc9222397746 1-36
+specs/009-floating-backpack-search/data-model.md
+  s_663781647e103d::t_c1a1c5b5840c8a 1-51
+src/test/java/pnnh/mcbilingual/integration/mcfloatingbackpack/PackageIsolationTest.java
+  s_4aef47c157ad0c::t_6537ee55cff8f2 1-35
+src/main/java/pnnh/mcbilingual/compat/CompatConfig.java
+  s_4aef47c157ad0c::t_74cb9f359eb99f 24
+  s_4aef47c157ad0c::t_3e87d826cbc220 94-101
+  s_4aef47c157ad0c::t_cd8bd2eb0f3e54 54-58
+  s_4aef47c157ad0c::t_c7858045f7ed9b 6
+src/main/resources/assets/mcbilingual/lang/en_us.json
+  s_4aef47c157ad0c::t_550ea0003e188a 7
+src/main/resources/assets/mcbilingual/lang/zh_cn.json
+  s_4aef47c157ad0c::t_550ea0003e188a 7
+docs/MCBilingual.md
+  s_4aef47c157ad0c::t_b0c3e00c60ff2e 91
+specs/009-floating-backpack-search/quickstart.md
+  s_663781647e103d::t_27c274b6666da8 1-74
+src/main/java/pnnh/mcbilingual/integration/mcfloatingbackpack/BackpackSearchEntry.java
+  s_4aef47c157ad0c::t_9c5cad642829a8 1-26
+src/main/java/pnnh/mcbilingual/integration/mcfloatingbackpack/BackpackSearchTerms.java
+  s_4aef47c157ad0c::t_7cb4a73873e95a 1-34
+src/test/java/pnnh/mcbilingual/integration/mcfloatingbackpack/BackpackSearchTermsTest.java
+  s_4aef47c157ad0c::t_89eeee1f323dc1 1-18,20,22-138
+  s_4aef47c157ad0c::t_bbb8a541f019ae 19,21
+specs/008-compat-mode-config/contracts/compat-gates.md
+  s_4aef47c157ad0c::t_3400d78c5dfaa8 11-12
+specs/009-floating-backpack-search/plan.md
+  s_663781647e103d::t_e868c823ca7ca8 1,3,5,9,11,13,15,17,19,21,23,25,27,29,31,33-34,39-49,56-65,71-90,93,97
+  s_663781647e103d::t_e76380fcbed0dd 2,4,6-8,10,12,14,16,18,20,22,24,26,28,30,32,35-38,50-55,66-70,91-92,94-96
+.specify/feature.json
+  s_663781647e103d::t_6ee0e65fc53b3e 2
+AGENTS.md
+  s_52da8b9536187e::t_1e9610b84ceb32 1-7
+LICENSE
+  s_52da8b9536187e::t_ef3cf79e8c9d68 1-653
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "717ee3ca05c5fc25bb3383f4eea31a88163cfed1",
+  "prompts": {},
+  "sessions": {
+    "s_4aef47c157ad0c": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "3ab69ad4-b35c-4f9b-9fbf-303150dde5d9",
+        "model": "unknown"
+      },
+      "human_author": "larry <xspanni@gmail.com>"
+    },
+    "s_52da8b9536187e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7d352927-2f16-4801-a8fd-7897a13562e6",
+        "model": "unknown"
+      },
+      "human_author": "larry <xspanni@gmail.com>"
+    },
+    "s_663781647e103d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc2219d2-583a-438a-81db-1c4588a6593b",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "larry <xspanni@gmail.com>"
+    },
+    "s_9aefe4a2760245": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "48d90204-caa4-4c1c-8d56-1c633be7693d",
+        "model": "unknown"
+      },
+      "human_author": "larry <xspanni@gmail.com>"
+    }
+  }
+}
