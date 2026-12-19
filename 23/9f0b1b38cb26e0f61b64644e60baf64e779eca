@@ -1,0 +1,22 @@
+src/main/java/pnnh/mcbilingual/integration/jei/mixin/JeiListElementInfoMixin.java
+  s_0608858ea62822::t_c7eccaed0128be 12,18,27-30,36-39,47-56,58-66
+  s_0608858ea62822::t_db67b36d509c00 57
+gradle.properties
+  s_0608858ea62822::t_9f185e01d41b3a 37-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "239f0b1b38cb26e0f61b64644e60baf64e779eca",
+  "prompts": {},
+  "sessions": {
+    "s_0608858ea62822": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "8f2796ea-3b58-4331-83ec-fc52009fab43",
+        "model": "default"
+      },
+      "human_author": "pnnh <linyangz@outlook.com>"
+    }
+  }
+}
